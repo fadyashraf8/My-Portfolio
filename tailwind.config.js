@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./src/**/*.{js,jsx,ts,tsx}",
+    "./src/**/*.{js,jsx}",
   ],
   darkMode: 'class',
   theme: {
@@ -9,39 +9,42 @@ module.exports = {
       colors: {
         theme: {
           bg: {
-            light: '#F6F3ED',
-            dark: '#0C0D0E',
+            light: '#F7F5F0',
+            dark: '#0B0C0E',
           },
-          text: {
-            light: '#131419',
-            dark: '#F1EFEB',
-            mutedLight: '#606470',
-            mutedDark: '#A0A5B5',
-          },
-          card: {
-            light: '#EAE5DC',
-            dark: '#1C1E20',
+          surface: {
+            light: '#EDE9E0',
+            dark: '#141619',
           },
           border: {
-            light: '#D3CDC3',
-            dark: '#2A2C30',
+            light: '#DAD4C8',
+            dark: '#24272C',
+          },
+          ink: {
+            light: '#111215',
+            dark: '#F3F1EC',
+          },
+          muted: {
+            light: '#595D66',
+            dark: '#989DA8',
           },
           accent: {
-            light: '#E54B27',
-            dark: '#FF5B37',
-            hoverLight: '#C93B1B',
-            hoverDark: '#E04A27',
-          }
-        }
+            light: '#D94423',
+            dark: '#FF623D',
+          },
+          shipped: {
+            light: '#15803D',
+            dark: '#22C55E',
+          },
+        },
       },
       fontFamily: {
-        display: ['Outfit', 'sans-serif'],
-        body: ['"Plus Jakarta Sans"', 'sans-serif'],
+        display: ['Outfit', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        body: ['"Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
       },
-      animation: {
-        'spin-slow': 'spin 12s linear infinite',
-      }
     },
   },
   plugins: [],
-}
+};

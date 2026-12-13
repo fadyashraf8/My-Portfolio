@@ -20,6 +20,10 @@ export const ThemeProvider = ({ children }) => {
       root.classList.remove('dark');
     }
     localStorage.setItem('portfolio-theme', theme);
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#0B0C0E' : '#F7F5F0');
+    }
   }, [theme]);
 
   const toggleTheme = () => {

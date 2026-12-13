@@ -1,75 +1,66 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import Navbar from '../component/Navbar';
 import Hero from '../component/Hero';
-import About from '../component/About';
-import Projects from '../component/Projects';
-import Experience from '../component/Experience';
-import Skills from '../component/Skills';
-import Contact from '../component/Contact';
+import WorkSection from '../component/WorkSection';
+import ProcessSection from '../component/ProcessSection';
+import ExperienceSection from '../component/ExperienceSection';
+import ContactSection from '../component/ContactSection';
 import Footer from '../component/Footer';
+import CaseStudyDrawer from '../component/CaseStudyDrawer';
+import { CASE_STUDIES } from '../data/portfolioData';
 
 const Home = ({ scrollTarget }) => {
-  // Smooth scroll logic based on route parameters
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { slug } = useParams();
+
+  const activeProject = useMemo(
+    () => (slug ? CASE_STUDIES.find((item) => item.slug === slug) || null : null),
+    [slug]
+  );
+
   useEffect(() => {
-    if (scrollTarget) {
-      const el = document.getElementById(scrollTarget);
+    if (slug && !activeProject) {
+      navigate('/404', { replace: true });
+    }
+  }, [slug, activeProject, navigate]);
+
+  useEffect(() => {
+    const targetId = scrollTarget || location.state?.scrollTarget;
+    if (targetId) {
+      const el = document.getElementById(targetId);
       if (el) {
         const timer = setTimeout(() => {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 150);
+        }, 80);
         return () => clearTimeout(timer);
       }
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-  }, [scrollTarget]);
+    return undefined;
+  }, [scrollTarget, location.state]);
 
-  // Premium Custom Mouse Glow Effect
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const root = document.documentElement;
-      root.style.setProperty('--x', `${e.clientX}px`);
-      root.style.setProperty('--y', `${e.clientY}px`);
-    };
+  const handleSelectProject = (projectSlug) => {
+    navigate(`/work/${projectSlug}`);
+  };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
-  }, []);
+  const handleCloseDrawer = () => {
+    navigate('/');
+  };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-theme-bg-light text-theme-text-light dark:bg-theme-bg-dark dark:text-theme-text-dark grid-bg dark:grid-bg-dark transition-colors duration-300">
-      {/* Ambient mouse glow helper */}
-      <div className="cursor-glow fixed inset-0 z-0 pointer-events-none hidden md:block" />
-      
-      {/* Sticky Premium Navigation */}
+    <div className="min-h-screen flex flex-col bg-theme-bg-light text-theme-ink-light dark:bg-theme-bg-dark dark:text-theme-ink-dark arch-grid transition-colors duration-200">
       <Navbar />
-
-      {/* Narrative Section Stack */}
-      <main className="relative z-10 select-none md:select-text">
-        <section id="hero">
-          <Hero />
-        </section>
-        <section id="about">
-          <About />
-        </section>
-        <section id="projects">
-          <Projects />
-        </section>
-        <section id="experience">
-          <Experience />
-        </section>
-        <section id="skills">
-          <Skills />
-        </section>
-        <section id="contact">
-          <Contact />
-        </section>
+      <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8">
+        <Hero />
+        <WorkSection onSelectProject={handleSelectProject} />
+        <ProcessSection />
+        <ExperienceSection />
+        <ContactSection />
       </main>
-
-      {/* Editorial Footer */}
       <Footer />
+
+      <CaseStudyDrawer project={activeProject} onClose={handleCloseDrawer} />
     </div>
   );
 };
